@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>알고리즘 배틀: 다항식 연산 최적화 대작전!</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .math-input:focus {
+            outline: none;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.6);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1b4b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden">
+
+    <!-- Header -->
+    <header class="border-b border-indigo-900/50 bg-slate-900/80 backdrop-blur sticky top-0 z-50 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-indigo-500 to-purple-500 p-2 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                    <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg md:text-xl font-black bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">계산의 최적화</h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">나머지 정리와 조립제법에 숨겨진 알고리즘 효율성 탐구</p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-xs bg-indigo-950 text-indigo-300 border border-indigo-800/60 px-3 py-1 rounded-full font-semibold">
+                    고교 수학 융합 탐구
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-6">
+        
+        <!-- Screen 1: Introduction / Story -->
+        <section id="screen-intro" class="space-y-6">
+            <div class="bg-gradient-to-br from-indigo-900/40 to-slate-900 border border-indigo-800/40 rounded-3xl p-6 md:p-8 shadow-2xl relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
+                
+                <div class="relative z-10 max-w-3xl">
+                    <span class="text-indigo-400 text-sm font-bold tracking-wider uppercase">Algorithm & Mathematics</span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold mt-2 mb-4 leading-tight">
+                        왜 컴퓨터는 다항식 나눗셈을 할 때 <br class="hidden md:block">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-pink-400">조립제법</span>을 사랑할까?
+                    </h2>
+                    <p class="text-slate-300 leading-relaxed text-base md:text-lg mb-6">
+                        3D 액션 게임 캐릭터의 움직임, 인공지능의 딥러닝 역전파 연산, 그리고 웹 브라우저의 그래픽스 렌더링... <br>
+                        이 모든 시스템의 이면에는 초당 수십억 번 계산되는 <strong>'다항식 연산'</strong>이 존재합니다. <br>
+                        어떻게 하면 수학 공식을 최적화하여 컴퓨터 컴퓨터의 연산 낭비를 막고 극도의 성능을 이끌어낼 수 있을까요?
+                    </p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                        <div class="bg-slate-950/60 border border-slate-800 p-4 rounded-2xl flex gap-3">
+                            <div class="text-red-400 mt-1"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-200">무차별 대입 & 직접 나눗셈</h4>
+                                <p class="text-xs text-slate-400 mt-1">지수 법칙에 따른 막대한 곱셈 연산 필요. 시간 복잡도가 무려 <span class="mono text-red-400">O(n²)</span>으로 늘어나 대량 연산 시 컴퓨터가 과열되고 버벅입니다.</p>
+                            </div>
+                        </div>
+                        <div class="bg-indigo-950/40 border border-indigo-800/40 p-4 rounded-2xl flex gap-3">
+                            <div class="text-emerald-400 mt-1"><i data-lucide="zap" class="w-5 h-5"></i></div>
+                            <div>
+                                <h4 class="font-bold text-slate-200">나머지 정리 & 조립제법</h4>
+                                <p class="text-xs text-slate-400 mt-1">계산 단계를 기적적으로 압축하는 최고의 최적화 알고리즘! 단 곱셈과 덧셈만으로 <span class="mono text-emerald-400">O(n)</span> 시간 안에 완벽한 답을 구합니다.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="changeScreen('screen-tutorial')" class="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold px-8 py-4 rounded-2xl shadow-lg shadow-indigo-500/20 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                        <span>프로젝트 탐구 시작하기</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 2: Tutorial / Interactive Concepts -->
+        <section id="screen-tutorial" class="hidden space-y-6">
+            <div class="flex flex-col lg:flex-row gap-6">
+                <!-- Concept Card 1 -->
+                <div class="flex-1 bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="bg-red-950 text-red-400 px-3 py-1 rounded-full text-xs font-semibold border border-red-900/50">비효율 연산</span>
+                            <h3 class="text-xl font-bold">1. 직접 대입법의 문제점</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            다항식 $P(x) = 2x^3 - 5x^2 + 3x - 7$ 에서 $P(3)$을 구하려 합니다. 직접 대입을 수행하면 컴퓨터는 다음과 같이 거듭제곱을 모두 곱셈으로 쪼개어 연산합니다.
+                        </p>
+                        
+                        <!-- Interative Box -->
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800/80 space-y-2">
+                            <div class="text-xs text-slate-500">직접 대입 연산 과정 풀이:</div>
+                            <div class="mono text-sm text-red-300 bg-red-950/20 p-3 rounded-lg border border-red-900/30">
+                                2 × (3 × 3 × 3) - 5 × (3 × 3) + 3 × 3 - 7
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-slate-400 pt-2 border-t border-slate-900">
+                                <span>곱셈 연산: <strong class="text-red-400">6회</strong></span>
+                                <span>덧/뺄셈 연산: <strong class="text-red-400">3회</strong></span>
+                            </div>
+                        </div>
+
+                        <p class="text-slate-400 text-xs mt-3">
+                            차수가 높아질수록 곱셈 연산의 수($N(N+1)/2$)는 기하급수적으로 폭증합니다! 100차 다항식이라면 약 5,000번의 곱셈이 필요합니다.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-800/60 flex items-center justify-between text-slate-400">
+                        <span class="text-xs">컴퓨터 과학적 한계: O(n²) 연산량</span>
+                        <div class="w-12 h-2 bg-red-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-red-500 w-full animate-pulse"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Concept Card 2 -->
+                <div class="flex-1 bg-slate-900 border border-indigo-950 rounded-3xl p-6 flex flex-col justify-between shadow-xl shadow-indigo-950/10">
+                    <div>
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="bg-emerald-950 text-emerald-400 px-3 py-1 rounded-full text-xs font-semibold border border-emerald-900/50">최적화 알고리즘</span>
+                            <h3 class="text-xl font-bold">2. 조립제법(호너의 방법)의 혁신</h3>
+                        </div>
+                        <p class="text-slate-300 text-sm leading-relaxed mb-4">
+                            나머지 정리에 의해 $P(x)$를 $x-3$으로 나눈 나머지는 $P(3)$과 같습니다. 이를 <strong>조립제법(조립식 배치 연산)</strong>으로 구하면, 놀랍게도 다항식이 다음과 같이 묶여 정리됩니다.
+                        </p>
+                        
+                        <!-- Interative Box -->
+                        <div class="bg-slate-950 rounded-2xl p-4 border border-indigo-900/40 space-y-2">
+                            <div class="text-xs text-indigo-400">조립제법 연산 구조 (Horner's Form):</div>
+                            <div class="mono text-sm text-emerald-300 bg-emerald-950/20 p-3 rounded-lg border border-emerald-900/30">
+                                ((2 × 3 - 5) × 3 + 3) × 3 - 7
+                            </div>
+                            <div class="flex justify-between items-center text-xs text-slate-400 pt-2 border-t border-slate-900">
+                                <span>곱셈 연산: <strong class="text-emerald-400">3회</strong> (50% 감소!)</span>
+                                <span>덧/뺄셈 연산: <strong class="text-emerald-400">3회</strong></span>
+                            </div>
+                        </div>
+
+                        <p class="text-emerald-400/90 text-xs mt-3 font-semibold flex items-center gap-1">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                            차수가 얼마든, 최고차수(n)만큼의 곱셈과 덧셈만 있으면 즉시 해결됩니다! (100차 다항식도 단 100회 연산!)
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-indigo-950 flex items-center justify-between text-indigo-300">
+                        <span class="text-xs">수학적 최적화의 승리: O(n) 연산량</span>
+                        <div class="w-12 h-2 bg-emerald-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-emerald-500 w-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Sandbox: Visual Comparison -->
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6">
+                <h4 class="text-lg font-bold mb-4 flex items-center gap-2 text-indigo-400">
+                    <i data-lucide="sliders" class="w-5 h-5"></i>
+                    차수별 연산 횟수 시뮬레이터
+                </h4>
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-xs text-slate-400 block mb-2">다항식의 차수 (N차식) 조절:</label>
+                        <div class="flex items-center gap-4">
+                            <input type="range" id="degree-slider" min="1" max="15" value="5" class="w-full accent-indigo-500 h-2 bg-slate-950 rounded-lg cursor-pointer" oninput="updateSimulation()">
+                            <span id="degree-val" class="mono text-xl font-bold text-indigo-400 min-w-[3rem] text-center">5차식</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                        <!-- Direct Substitution Card -->
+                        <div class="bg-slate-950 border border-slate-900 p-4 rounded-2xl relative overflow-hidden">
+                            <div class="text-xs text-red-400 font-bold mb-1">직접 대입법 (일반 컴퓨터 연산)</div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-2xl font-black text-slate-200" id="direct-multi-count">15</span>
+                                <span class="text-xs text-slate-400">회 곱셈 수행</span>
+                            </div>
+                            <div class="mt-3 w-full bg-slate-900 h-2.5 rounded-full overflow-hidden">
+                                <div id="direct-bar" class="bg-red-500 h-full transition-all duration-300" style="width: 100%"></div>
+                            </div>
+                            <p class="text-[11px] text-slate-500 mt-2">시간 소요량 급상승 (연산 복잡도 복리 계산)</p>
+                        </div>
+
+                        <!-- Synthetic Division / Horner Card -->
+                        <div class="bg-indigo-950/20 border border-indigo-900/30 p-4 rounded-2xl relative overflow-hidden">
+                            <div class="text-xs text-emerald-400 font-bold mb-1">조립제법 알고리즘 (최적화 연산)</div>
+                            <div class="flex items-baseline gap-2">
+                                <span class="text-2xl font-black text-emerald-400" id="optimized-multi-count">5</span>
+                                <span class="text-xs text-slate-400">회 곱셈 수행</span>
+                            </div>
+                            <div class="mt-3 w-full bg-slate-900 h-2.5 rounded-full overflow-hidden">
+                                <div id="optimized-bar" class="bg-emerald-400 h-full transition-all duration-300" style="width: 33%"></div>
+                            </div>
+                            <p class="text-[11px] text-indigo-300/80 mt-2">효율적인 다항식 연산의 종착지! 최고의 칩 최적화 기법</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Next Button -->
+            <div class="flex justify-center pt-2">
+                <button onclick="changeScreen('screen-game-start')" class="bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 text-white font-bold px-10 py-4 rounded-2xl shadow-lg shadow-emerald-500/10 transition-all transform hover:-translate-y-1 flex items-center gap-2">
+                    <span>알고리즘 배틀 입장하기 (미션 해결)</span>
+                    <i data-lucide="play" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 3: Game Level Select / Tutorial Battle Intro -->
+        <section id="screen-game-start" class="hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 text-center max-w-2xl mx-auto">
+                <div class="bg-indigo-950/60 border border-indigo-800/40 w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4 text-indigo-400 shadow-md">
+                    <i data-lucide="swords" class="w-8 h-8"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">알고리즘 속도 배틀!</h3>
+                <p class="text-slate-300 text-sm leading-relaxed mb-6">
+                    플레이어는 <span class="text-emerald-400 font-semibold">조립제법(Synthetic Division)</span> 알고리즘을 사용해 주어진 나누기 문제를 최소한의 입력으로 완성해야 합니다. <br>
+                    동시에 컴퓨터 AI는 <span class="text-red-400 font-semibold">직접 대입법(Brute Force)</span>으로 연산을 천천히 돌리고 있습니다. <br>
+                    컴퓨터보다 먼저 세 문제를 최적의 조립제법 알고리즘 격자로 완수하여 최적화 성공을 입증하세요!
+                </p>
+
+                <div class="space-y-3 max-w-md mx-auto mb-6 text-left">
+                    <div class="flex items-center gap-3 bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-indigo-900 text-indigo-300 flex items-center justify-center text-xs font-bold">1</span>
+                        <span class="text-xs text-slate-300">나누는 일차식의 해(Root)를 설정합니다.</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-indigo-900 text-indigo-300 flex items-center justify-center text-xs font-bold">2</span>
+                        <span class="text-xs text-slate-300">위에서 아래로는 더하고, 대각선으로는 곱해 올립니다.</span>
+                    </div>
+                    <div class="flex items-center gap-3 bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                        <span class="w-6 h-6 rounded-full bg-indigo-900 text-indigo-300 flex items-center justify-center text-xs font-bold">3</span>
+                        <span class="text-xs text-slate-300">나머지(Remainder)를 구해 다항식을 완전히 정복하세요!</span>
+                    </div>
+                </div>
+
+                <button onclick="startGame()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-4 rounded-2xl shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="gamepad-2" class="w-5 h-5"></i>
+                    <span>게임 시작!</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 4: Real Gameplay Screen -->
+        <section id="screen-gameplay" class="hidden space-y-6">
+            <!-- Game status bar / Battle track -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Left panel: Current Problem & AI vs Human Race Status -->
+                <div class="lg:col-span-1 bg-slate-900 border border-slate-800 rounded-3xl p-6 flex flex-col justify-between space-y-6">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider">알고리즘 레이스</span>
+                            <div class="flex items-center gap-1.5 text-xs text-slate-400">
+                                <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span>스테이지 <span id="current-stage" class="mono font-bold text-white">1</span> / 3</span>
+                            </div>
+                        </div>
+
+                        <!-- Current Polynomial Box -->
+                        <div class="bg-slate-950 border border-indigo-950/60 rounded-2xl p-5 text-center relative overflow-hidden">
+                            <div class="absolute top-2 left-2 text-[10px] text-slate-500 uppercase tracking-wide font-mono">나눗셈 연산 타겟</div>
+                            <div class="text-xl md:text-2xl font-black text-indigo-300 py-3 mono" id="polynomial-text">
+                                (2x³ - 5x² + 3x - 7) ÷ (x - 3)
+                            </div>
+                            <div class="text-xs text-slate-400 mt-1" id="problem-objective">
+                                몫과 나머지를 찾아 계산을 최적화하세요.
+                            </div>
+                        </div>
+
+                        <!-- Battle Progress Bars -->
+                        <div class="space-y-4 mt-6">
+                            <!-- Human -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-emerald-400 font-bold flex items-center gap-1">
+                                        <i data-lucide="user" class="w-3.5 h-3.5"></i> 나 (조립제법)
+                                    </span>
+                                    <span class="mono text-emerald-400 font-semibold" id="human-progress">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden p-[2px] border border-slate-800">
+                                    <div id="human-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- AI -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs">
+                                    <span class="text-red-400 font-bold flex items-center gap-1">
+                                        <i data-lucide="cpu" class="w-3.5 h-3.5"></i> 컴퓨터 AI (무차별 연산)
+                                    </span>
+                                    <span class="mono text-red-400 font-semibold" id="ai-progress">0%</span>
+                                </div>
+                                <div class="w-full bg-slate-950 h-3 rounded-full overflow-hidden p-[2px] border border-slate-800">
+                                    <div id="ai-progress-bar" class="bg-gradient-to-r from-red-500 to-pink-500 h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Side Tip -->
+                    <div class="bg-indigo-950/20 border border-indigo-900/30 p-4 rounded-2xl">
+                        <div class="flex gap-2 text-indigo-400 text-xs font-bold mb-1">
+                            <i data-lucide="lightbulb" class="w-4 h-4"></i>
+                            <span>연산 규칙 가이드</span>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">
+                            나누는 일차식을 <span class="text-slate-300">0</span>으로 만드는 <span class="text-emerald-400 font-semibold">x의 값</span>을 왼쪽 상단 칸에 채워 넣으세요.
+                            위에서 내려오는 칸은 더하고, 왼쪽 상단의 수와 곱해서 오른쪽 위 칸으로 올립니다!
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right panel: Interactive Synthetic Division Grid -->
+                <div class="lg:col-span-2 bg-slate-900 border border-indigo-950/60 rounded-3xl p-6 shadow-xl relative">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-lg font-bold flex items-center gap-2">
+                            <i data-lucide="table-2" class="w-5 h-5 text-indigo-400"></i>
+                            조립제법 계산 그리드
+                        </h3>
+                        <div id="grid-status-badge" class="bg-slate-950 text-indigo-400 px-3 py-1 rounded-full text-xs font-semibold border border-indigo-900/40">
+                            값 입력 대기 중...
+                        </div>
+                    </div>
+
+                    <!-- Actual Grid Container -->
+                    <div class="bg-slate-950 p-6 md:p-8 rounded-2xl border border-slate-800 overflow-x-auto min-h-[300px] flex items-center justify-center">
+                        <div class="flex flex-col gap-4 min-w-[340px] max-w-full relative" id="synthetic-grid-content">
+                            <!-- JS will inject dynamic interactive grid based on the problem -->
+                        </div>
+                    </div>
+
+                    <!-- Custom Onscreen Numeric Keypad for easier mobile interactions -->
+                    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="text-xs text-slate-400 flex items-center">
+                            <p>키보드의 숫자 키, 마이너스(-) 키, 백스페이스 키를 이용해 입력 칸을 채우세요. 또는 칸을 직접 클릭하여 선택해 주십시오.</p>
+                        </div>
+                        <div class="flex justify-end gap-3">
+                            <button onclick="resetCurrentGrid()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-5 py-2.5 rounded-xl font-bold text-sm transition-all flex items-center gap-2">
+                                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                                <span>다시 작성</span>
+                            </button>
+                            <button onclick="checkGrid()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-7 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-indigo-500/10 flex items-center gap-2">
+                                <i data-lucide="check" class="w-4 h-4"></i>
+                                <span>계산 검증</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Screen 5: Game Success / Over Screen -->
+        <section id="screen-gameover" class="hidden space-y-6">
+            <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 max-w-3xl mx-auto relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+
+                <div class="text-center space-y-4 relative z-10">
+                    <div id="gameover-icon-box" class="w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-lg">
+                        <!-- Icon will be set dynamically -->
+                    </div>
+                    <h2 class="text-3xl font-black" id="gameover-title">알고리즘 최적화 대성공!</h2>
+                    <p class="text-slate-300 max-w-lg mx-auto" id="gameover-description">
+                        플레이어의 효율적인 조립제법 알고리즘 설계 덕분에 구형 컴퓨터의 과부하 연산을 단 몇 초만에 극적으로 정리해 냈습니다.
+                    </p>
+
+                    <!-- Stat Summary Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 py-4 max-w-xl mx-auto">
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-xs text-slate-500 block mb-1">총 계산 소요시간</span>
+                            <span class="mono text-xl font-bold text-indigo-400" id="stat-time">15.4s</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-xs text-slate-500 block mb-1">절약한 CPU 곱셈 횟수</span>
+                            <span class="mono text-xl font-bold text-emerald-400" id="stat-saved">142회</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 p-4 rounded-2xl">
+                            <span class="text-xs text-slate-500 block mb-1">알고리즘 효율 증진율</span>
+                            <span class="mono text-xl font-bold text-purple-400" id="stat-efficiency">400%</span>
+                        </div>
+                    </div>
+
+                    <!-- Explanatory Insight -->
+                    <div class="bg-indigo-950/20 border border-indigo-900/30 p-5 rounded-2xl text-left max-w-2xl mx-auto">
+                        <h4 class="font-bold text-indigo-300 mb-2 flex items-center gap-1.5">
+                            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+                            수학적 연산 탐구 결과
+                        </h4>
+                        <p class="text-xs text-slate-400 leading-relaxed space-y-2">
+                            <span>
+                                일반적인 다항식 전개 방식(<span class="text-red-300 font-semibold">직접 대입법</span>)은 차수가 오를수록 $O(n^2)$의 수준으로 연산 횟수가 복리로 증가합니다.
+                            </span>
+                            <br><br>
+                            <span>
+                                하지만 수학시간에 배운 <span class="text-emerald-400 font-semibold">조립제법과 나머지 정리</span>는 컴퓨터 과학에서 다항식을 중첩 괄호 구조로 묶어 연산하는 <strong class="text-indigo-300">호너의 방법(Horner's Method)</strong>과 정확히 동일한 수학적 기반을 가집니다. 이를 통해 단 $O(n)$번의 사칙연산만으로 문제를 해결하여 CPU 사이클을 대폭 절약할 수 있습니다.
+                            </span>
+                        </p>
+                    </div>
+
+                    <div class="flex justify-center gap-4 pt-4">
+                        <button onclick="changeScreen('screen-intro')" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl transition-all">
+                            처음으로
+                        </button>
+                        <button onclick="changeScreen('screen-tutorial')" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-3 rounded-xl transition-all shadow-lg shadow-indigo-500/20">
+                            원리 다시보기
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Polynomial playground (Always accessible widget at the bottom of gameplay/over) -->
+        <section id="custom-sandbox" class="mt-8 bg-slate-900/50 border border-slate-800/80 rounded-3xl p-6">
+            <div class="flex items-center gap-3 mb-4">
+                <div class="bg-indigo-950 p-2 rounded-xl text-indigo-400 border border-indigo-900/40">
+                    <i data-lucide="binary" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold">임의의 다항식 조립제법 분석기</h3>
+                    <p class="text-xs text-slate-400">나만의 다항식으로 실시간 최적화 성능과 조립제법 계산 결과를 확인해 보세요.</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="text-[11px] text-slate-400 block mb-1">다항식 계수 입력 (공백으로 구분, 예: 2 -5 3 -7)</label>
+                            <input type="text" id="custom-poly" value="2 -5 3 -7" class="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-xl mono text-indigo-300 text-sm math-input transition-all" placeholder="예시: 2 -5 3 -7">
+                        </div>
+                        <div>
+                            <label class="text-[11px] text-slate-400 block mb-1">나누는 일차식의 일차항의 해 ($x - \alpha$의 $\alpha$값)</label>
+                            <input type="number" id="custom-root" value="3" class="w-full bg-slate-950 border border-slate-800 p-2.5 rounded-xl mono text-indigo-300 text-sm math-input transition-all" placeholder="예시: 3">
+                        </div>
+                    </div>
+                    <button onclick="calculateCustomPolynomial()" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold py-2.5 rounded-xl text-sm transition-all">
+                        실시간 최적화 분석 실행
+                    </button>
+                </div>
+
+                <!-- Live analysis output -->
+                <div class="bg-slate-950/60 border border-slate-800/80 p-4 rounded-2xl flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] text-indigo-400 font-bold uppercase block mb-1">실시간 효율 통계</span>
+                        <div class="mono text-xs space-y-1.5 text-slate-300" id="sandbox-stats-output">
+                            <div>• 다항식: <span class="text-indigo-300">2x³ - 5x² + 3x - 7</span></div>
+                            <div>• 나누는 일차식: <span class="text-indigo-300">x - 3</span></div>
+                            <div>• 직접 대입 곱셈 수: <span class="text-red-400">6회</span></div>
+                            <div>• 조립제법 곱셈 수: <span class="text-emerald-400">3회</span></div>
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-900 pt-2 mt-2 text-[11px] text-emerald-400 font-medium" id="sandbox-saving-note">
+                        → 이 다항식 연산에서 곱셈 연산량을 약 50% 절감 완료!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calculated Custom Result Grid Drawer -->
+            <div id="sandbox-grid-display" class="mt-4 p-4 bg-slate-950 rounded-2xl border border-slate-900 overflow-x-auto hidden">
+                <!-- Displays raw synthetic grid calculation -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-indigo-950 bg-slate-950/80 py-4 px-4 text-center text-slate-500 text-xs mt-12">
+        <div class="max-w-6xl mx-auto space-y-1">
+            <p>© 2026 다항식 최적화 알고리즘 탐구. Built for educational exploration.</p>
+            <p>조립제법은 호너의 방법(Horner's Method)에 상응하며 시간복잡도 $O(n)$을 갖는 최첨단 칩 수준 최적화 원리입니다.</p>
+        </div>
+    </footer>
+
+    <!-- Game Logic Scripts -->
+    <script>
+        // Setup initial UI states
+        window.onload = function() {
+            lucide.createIcons();
+            updateSimulation();
+            calculateCustomPolynomial();
+        };
+
+        // Navigation state
+        function changeScreen(screenId) {
+            const screens = ['screen-intro', 'screen-tutorial', 'screen-game-start', 'screen-gameplay', 'screen-gameover'];
+            screens.forEach(id => {
+                const element = document.getElementById(id);
+                if (id === screenId) {
+                    element.classList.remove('hidden');
+                } else {
+                    element.classList.add('hidden');
+                }
+            });
+
+            // If navigating to gameover or intro, stop previous game loops
+            if (screenId !== 'screen-gameplay') {
+                clearInterval(gameTimer);
+            }
+        }
+
+        // ==========================================
+        // SIMULATION LOGIC (Stage 1 / Slider)
+        // ==========================================
+        function updateSimulation() {
+            const slider = document.getElementById('degree-slider');
+            const degree = parseInt(slider.value);
+            document.getElementById('degree-val').textContent = degree + '차식';
+
+            // Direct calculation multiplications: 1 + 2 + ... + n = n*(n+1)/2
+            const directMultiplications = (degree * (degree + 1)) / 2;
+            // Optimized multiplications: exactly n
+            const optimizedMultiplications = degree;
+
+            document.getElementById('direct-multi-count').textContent = directMultiplications;
+            document.getElementById('optimized-multi-count').textContent = optimizedMultiplications;
+
+            // Bar widths adjustment (normalize according to direct operations max at degree 15, which is 120)
+            const maxVal = 120;
+            const directPercent = Math.max((directMultiplications / maxVal) * 100, 5);
+            const optimizedPercent = Math.max((optimizedMultiplications / maxVal) * 100, 5);
+
+            document.getElementById('direct-bar').style.width = directPercent + '%';
+            document.getElementById('optimized-bar').style.width = optimizedPercent + '%';
+        }
+
+        // ==========================================
+        // GAMEPLAY LOGIC
+        // ==========================================
+        let currentStage = 1;
+        let gameTimer = null;
+        let aiProgress = 0;
+        let humanProgress = 0;
+        let timeElapsed = 0;
+        let startTime = 0;
+        let totalSavedMultiplications = 0;
+
+        // Stages setup
+        const stagesData = [
+            {
+                polynomialText: "(2x³ - 5x² + 3x - 7) ÷ (x - 3)",
+                objective: "P(x) = 2x³ - 5x² + 3x - 7을 x - 3으로 나눈 목과 나머지를 완성하시오.",
+                degree: 3,
+                coefficients: [2, -5, 3, -7],
+                divisorRoot: 3,
+                // Synthetic division steps solutions
+                // 3  |  2   -5    3   -7
+                //    |       6    3   18
+                //    ------------------
+                //       2    1    6   11
+                solutions: {
+                    root: 3,
+                    multiplierRow: [0, 6, 3, 18], // first index placeholder 0
+                    resultRow: [2, 1, 6, 11]
+                }
+            },
+            {
+                polynomialText: "(x⁴ - 3x² + 5x - 4) ÷ (x + 2)",
+                objective: "일차항이 누락된 x⁴ - 3x² + 5x - 4를 x + 2로 나누십시오 (주의: 3차항의 계수는 0입니다!).",
+                degree: 4,
+                coefficients: [1, 0, -3, 5, -4],
+                divisorRoot: -2,
+                // -2 |  1    0   -3    5   -4
+                //    |      -2    4   -2   -6
+                //    ------------------------
+                //       1   -2    1    3  -10
+                solutions: {
+                    root: -2,
+                    multiplierRow: [0, -2, 4, -2, -6],
+                    resultRow: [1, -2, 1, 3, -10]
+                }
+            },
+            {
+                polynomialText: "(3x³ + 7x² - 2) ÷ (x + 1)",
+                objective: "일반 대입 연산 복잡도가 O(n²)인 3x³ + 7x² - 2을 x + 1로 빠르게 정리하세요.",
+                degree: 3,
+                coefficients: [3, 7, 0, -2],
+                divisorRoot: -1,
+                // -1 |  3    7    0   -2
+                //    |      -3   -4    4
+                //    ------------------
+                //       3    4   -4    2
+                solutions: {
+                    root: -1,
+                    multiplierRow: [0, -3, -4, 4],
+                    resultRow: [3, 4, -4, 2]
+                }
+            }
+        ];
+
+        function startGame() {
+            currentStage = 1;
+            aiProgress = 0;
+            humanProgress = 0;
+            timeElapsed = 0;
+            totalSavedMultiplications = 0;
+            startTime = Date.now();
+
+            changeScreen('screen-gameplay');
+            loadStage(currentStage);
+
+            // AI Progress timer
+            if (gameTimer) clearInterval(gameTimer);
+            gameTimer = setInterval(() => {
+                timeElapsed = (Date.now() - startTime) / 1000;
+                
+                // AI speed depends on the stage complexity, direct computing is slow!
+                // Adds a small progress regularly simulating slow computing
+                const increment = 1.2 - (0.1 * currentStage); 
+                aiProgress = Math.min(aiProgress + increment, 100);
+
+                document.getElementById('ai-progress').textContent = Math.floor(aiProgress) + '%';
+                document.getElementById('ai-progress-bar').style.width = aiProgress + '%';
+
+                if (aiProgress >= 100) {
+                    endGame(false); // AI wins
+                }
+            }, 300);
+        }
+
+        function loadStage(stageNum) {
+            const data = stagesData[stageNum - 1];
+            
+            // Update textual descriptors
+            document.getElementById('current-stage').textContent = stageNum;
+            document.getElementById('polynomial-text').textContent = data.polynomialText;
+            document.getElementById('problem-objective').textContent = data.objective;
+
+            // Generate Interactive Grid
+            buildGridUI(data);
+
+            // Human completion track update
+            updateHumanTrack();
+        }
+
+        function updateHumanTrack() {
+            // Stage completed percentage
+            humanProgress = Math.floor(((currentStage - 1) / 3) * 100);
+            document.getElementById('human-progress').textContent = humanProgress + '%';
+            document.getElementById('human-progress-bar').style.width = humanProgress + '%';
+        }
+
+        function buildGridUI(stageData) {
+            const gridContainer = document.getElementById('synthetic-grid-content');
+            gridContainer.innerHTML = ''; // clear previous
+
+            // Horizontal layout structure
+            // Column Left: Divisor Root
+            // Column Right: Vertical Coefficients, Multipliers and Results table
+
+            const rootVal = stageData.solutions.root;
+            const coefs = stageData.coefficients;
+            const size = coefs.length;
+
+            let html = `
+                <!-- Outer Layout wrapper -->
+                <div class="flex items-center gap-6">
+                    
+                    <!-- Left: Root Cell -->
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="text-xs text-slate-500 font-bold mb-2">나누는 수의 해</div>
+                        <input type="text" id="grid-root-input" class="w-14 h-14 bg-slate-900 border-2 border-indigo-500 text-center text-xl font-bold rounded-xl text-indigo-300 mono math-input transition-all" placeholder="α">
+                    </div>
+
+                    <!-- Separator -->
+                    <div class="h-32 border-l-2 border-indigo-500/80 self-center"></div>
+
+                    <!-- Right: Table Area -->
+                    <div class="flex flex-col gap-3">
+                        
+                        <!-- Top Row: Coefficients (Coefficients are prefilled so user can focus on operations) -->
+                        <div class="flex gap-4">
+                            ${coefs.map((c, i) => `
+                                <div class="w-14 h-14 bg-slate-900 border border-slate-800 rounded-xl flex flex-col items-center justify-center relative">
+                                    <span class="text-xs text-slate-500 absolute top-1 font-mono">${i === 0 ? 'x' + (size-1 === 1 ? '' : '<sup>' + (size-1) + '</sup>') : i === size - 1 ? '상수' : 'x' + (size-1-i === 1 ? '' : '<sup>' + (size-1-i) + '</sup>')}</span>
+                                    <span class="text-lg font-black mt-3 mono text-slate-300">${c}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Mid Row: Multipliers (Empty inputs, except the first one which is always empty placeholder) -->
+                        <div class="flex gap-4">
+                            <div class="w-14 h-14 flex items-center justify-center bg-slate-950/40">
+                                <span class="text-slate-700 text-xs font-mono">—</span>
+                            </div>
+                            ${coefs.slice(1).map((_, i) => `
+                                <input type="text" id="grid-mult-${i+1}" class="w-14 h-14 bg-slate-900 border border-slate-700 text-center text-lg font-bold rounded-xl text-pink-300 mono math-input transition-all" placeholder="×">
+                            `).join('')}
+                        </div>
+
+                        <!-- Division Line -->
+                        <div class="border-b-2 border-indigo-500/80 my-1"></div>
+
+                        <!-- Bottom Row: Sum / Result (Empty inputs, except the first one which is pre-filled as it falls down) -->
+                        <div class="flex gap-4">
+                            <div class="w-14 h-14 bg-indigo-950/20 border border-indigo-800/40 rounded-xl flex items-center justify-center">
+                                <span class="text-lg font-black text-indigo-300 mono">${coefs[0]}</span>
+                            </div>
+                            ${coefs.slice(1).map((_, i) => {
+                                const isLast = i === size - 2;
+                                return `
+                                    <input type="text" id="grid-res-${i+1}" class="w-14 h-14 ${isLast ? 'bg-indigo-900/40 border-2 border-emerald-500/60 text-emerald-300' : 'bg-slate-900 border border-slate-700 text-slate-300'} text-center text-lg font-bold rounded-xl mono math-input transition-all" placeholder="${isLast ? '나머지' : '합'}">
+                                `;
+                            }).join('')}
+                        </div>
+
+                    </div>
+                </div>
+            `;
+
+            gridContainer.innerHTML = html;
+            document.getElementById('grid-status-badge').className = "bg-slate-950 text-indigo-400 px-3 py-1 rounded-full text-xs font-semibold border border-indigo-900/40";
+            document.getElementById('grid-status-badge').textContent = "값 입력 대기 중...";
+        }
+
+        function resetCurrentGrid() {
+            loadStage(currentStage);
+        }
+
+        function checkGrid() {
+            const data = stagesData[currentStage - 1];
+            const size = data.coefficients.length;
+
+            // 1. Check Root
+            const rootInputVal = parseInt(document.getElementById('grid-root-input').value.trim());
+            if (isNaN(rootInputVal) || rootInputVal !== data.solutions.root) {
+                showFeedback(false, "일차식의 해(좌측 입력칸)가 잘못되었습니다. x의 값에 맞게 채워보세요!");
+                return;
+            }
+
+            // 2. Check multipliers and sum results
+            for (let i = 1; i < size; i++) {
+                const multInput = parseInt(document.getElementById(`grid-mult-${i}`).value.trim());
+                const resInput = parseInt(document.getElementById(`grid-res-${i}`).value.trim());
+
+                const correctMult = data.solutions.multiplierRow[i];
+                const correctRes = data.solutions.resultRow[i];
+
+                if (isNaN(multInput) || multInput !== correctMult) {
+                    showFeedback(false, `${i+1}번째 열의 곱셈 연산 결과가 틀렸습니다. 해와 이전 합의 곱을 구해 올려보세요.`);
+                    return;
+                }
+
+                if (isNaN(resInput) || resInput !== correctRes) {
+                    showFeedback(false, `${i+1}번째 열의 덧셈 연산 결과가 틀렸습니다. 위아래 값을 합산해 내리세요.`);
+                    return;
+                }
+            }
+
+            // Successfully finished the stage!
+            // Calculate saved multiplications (Direct operations count vs Optimized operations count)
+            const directOps = (data.degree * (data.degree + 1)) / 2;
+            const optOps = data.degree;
+            totalSavedMultiplications += (directOps - optOps);
+
+            showFeedback(true, "완벽합니다! 계산 최적화 완료!");
+
+            // Trigger sparkles
+            confetti({
+                particleCount: 50,
+                spread: 60,
+                origin: { y: 0.8 }
+            });
+
+            // Step Forward
+            setTimeout(() => {
+                if (currentStage < 3) {
+                    currentStage++;
+                    loadStage(currentStage);
+                } else {
+                    endGame(true); // Player won!
+                }
+            }, 1200);
+        }
+
+        function showFeedback(isSuccess, message) {
+            const badge = document.getElementById('grid-status-badge');
+            if (isSuccess) {
+                badge.className = "bg-emerald-950 text-emerald-400 px-3 py-1 rounded-full text-xs font-bold border border-emerald-900/50";
+                badge.textContent = message;
+            } else {
+                badge.className = "bg-red-950 text-red-400 px-3 py-1 rounded-full text-xs font-bold border border-red-900/50 animate-bounce";
+                badge.textContent = message;
+            }
+        }
+
+        function endGame(playerWon) {
+            clearInterval(gameTimer);
+            changeScreen('screen-gameover');
+
+            const title = document.getElementById('gameover-title');
+            const desc = document.getElementById('gameover-description');
+            const iconBox = document.getElementById('gameover-icon-box');
+
+            if (playerWon) {
+                // Happy ending
+                title.textContent = "알고리즘 최적화 레이스 승리!";
+                desc.innerHTML = `조립제법 알고리즘의 강력함을 몸소 증명해 주셨습니다! <br> 무차별 대량 연산으로 수만 번의 클럭을 태우던 무식한 컴퓨터를 제치고 극적으로 최적화 연산에 성공하셨습니다.`;
+                
+                iconBox.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-lg bg-emerald-950 text-emerald-400 border border-emerald-900/50";
+                iconBox.innerHTML = `<i data-lucide="trophy" class="w-10 h-10"></i>`;
+
+                // Calculate final metrics
+                document.getElementById('stat-time').textContent = timeElapsed.toFixed(1) + 's';
+                document.getElementById('stat-saved').textContent = totalSavedMultiplications + '회';
+                
+                // Average computational efficiency factor (Human vs AI computation delta)
+                const ratio = Math.round((100 / aiProgress) * 100);
+                document.getElementById('stat-efficiency').textContent = `${ratio}% 향상`;
+
+                // Success confetti
+                const duration = 2 * 1000;
+                const end = Date.now() + duration;
+
+                (function frame() {
+                    confetti({
+                        particleCount: 3,
+                        angle: 60,
+                        spread: 55,
+                        origin: { x: 0 }
+                    });
+                    confetti({
+                        particleCount: 3,
+                        angle: 120,
+                        spread: 55,
+                        origin: { x: 1 }
+                    });
+
+                    if (Date.now() < end) {
+                        requestAnimationFrame(frame);
+                    }
+                }());
+
+            } else {
+                // Sad ending
+                title.textContent = "컴퓨터 AI 연산 과열 종료!";
+                desc.innerHTML = `플레이어가 적절한 최적화 공식을 찾지 못하는 사이, 컴퓨터의 무한 루프 직접대입 루틴이 먼저 한계까지 도달해 시스템 과부하를 냈습니다. 조립제법 구조를 정비하여 재도전하세요!`;
+                
+                iconBox.className = "w-20 h-20 rounded-full flex items-center justify-center mx-auto shadow-lg bg-red-950 text-red-400 border border-red-900/50";
+                iconBox.innerHTML = `<i data-lucide="alert-octagon" class="w-10 h-10"></i>`;
+
+                document.getElementById('stat-time').textContent = timeElapsed.toFixed(1) + 's';
+                document.getElementById('stat-saved').textContent = '0회';
+                document.getElementById('stat-efficiency').textContent = '측정 불가';
+            }
+
+            lucide.createIcons();
+        }
+
+        // ==========================================
+        // CUSTOM POLYNOMIAL ANALYZER (Bottom Area)
+        // ==========================================
+        function calculateCustomPolynomial() {
+            const rawPoly = document.getElementById('custom-poly').value.trim();
+            const rootVal = parseFloat(document.getElementById('custom-root').value);
+
+            if (!rawPoly || isNaN(rootVal)) {
+                return;
+            }
+
+            // Parse coefficients
+            const coefs = rawPoly.split(/\s+/).map(Number).filter(n => !isNaN(n));
+            if (coefs.length < 2) {
+                return;
+            }
+
+            const degree = coefs.length - 1;
+
+            // Compute Synthetic Division
+            const multRow = [0];
+            const resultRow = [coefs[0]];
+
+            for (let i = 1; i < coefs.length; i++) {
+                const product = resultRow[i-1] * rootVal;
+                multRow.push(product);
+                resultRow.push(coefs[i] + product);
+            }
+
+            // Display Statistics
+            const directOps = (degree * (degree + 1)) / 2;
+            const optOps = degree;
+            const savings = ((1 - (optOps / directOps)) * 100).toFixed(0);
+
+            // Rebuild 다항식 String in human format (e.g. 2x^3 - 5x^2...)
+            let polyStr = "";
+            for (let i = 0; i < coefs.length; i++) {
+                const power = degree - i;
+                const coef = coefs[i];
+                if (coef === 0) continue;
+
+                let termSign = coef > 0 ? " + " : " - ";
+                if (i === 0) {
+                    termSign = coef > 0 ? "" : "-";
+                }
+
+                const absCoef = Math.abs(coef);
+                let coefText = absCoef === 1 && power > 0 ? "" : absCoef;
+
+                let termPower = "";
+                if (power > 1) {
+                    termPower = `x<sup>${power}</sup>`;
+                } else if (power === 1) {
+                    termPower = "x";
+                } else {
+                    coefText = absCoef; // force show constant 1
+                }
+
+                polyStr += termSign + coefText + termPower;
+            }
+
+            const divisorStr = rootVal >= 0 ? `x - ${rootVal}` : `x + ${Math.abs(rootVal)}`;
+
+            const statsHTML = `
+                <div>• 다항식: <span class="text-indigo-300 font-bold">${polyStr}</span></div>
+                <div>• 나누는 일차식: <span class="text-indigo-300 font-bold">${divisorStr}</span></div>
+                <div>• 직접대입 곱셈 수: <span class="text-red-400 font-bold font-mono">${directOps}회</span></div>
+                <div>• 조립제법 곱셈 수: <span class="text-emerald-400 font-bold font-mono">${optOps}회</span></div>
+                <div>• 최종 나머지: <span class="text-purple-300 font-bold font-mono">${resultRow[resultRow.length-1]}</span></div>
+            `;
+            document.getElementById('sandbox-stats-output').innerHTML = statsHTML;
+            document.getElementById('sandbox-saving-note').textContent = `→ 이 다항식 연산에서 곱셈 연산량을 무려 ${savings}% 절감했습니다!`;
+
+            // Display Interactive/Static Grid
+            const gridDisplay = document.getElementById('sandbox-grid-display');
+            gridDisplay.classList.remove('hidden');
+
+            let gridHTML = `
+                <div class="text-xs text-slate-500 font-bold mb-3">연산 상세 분석 조립제법 격자도</div>
+                <div class="flex items-center gap-4 min-w-[300px]">
+                    <div class="w-10 h-10 bg-slate-900 border border-indigo-500/50 rounded-xl flex items-center justify-center font-bold text-indigo-300 mono text-sm">${rootVal}</div>
+                    <div class="h-16 border-l border-indigo-500/30"></div>
+                    <div class="flex flex-col gap-2">
+                        <!-- Coefs -->
+                        <div class="flex gap-2">
+                            ${coefs.map(c => `<div class="w-10 h-10 bg-slate-900 border border-slate-800 rounded-lg flex items-center justify-center text-xs font-bold text-slate-300 mono">${c}</div>`).join('')}
+                        </div>
+                        <!-- Multipliers -->
+                        <div class="flex gap-2">
+                            <div class="w-10 h-10 flex items-center justify-center text-slate-600 text-xs">—</div>
+                            ${multRow.slice(1).map(m => `<div class="w-10 h-10 bg-slate-950 border border-slate-900 rounded-lg flex items-center justify-center text-xs text-pink-400 font-bold mono">${m}</div>`).join('')}
+                        </div>
+                        <!-- Bar -->
+                        <div class="border-b border-indigo-500/50 my-0.5"></div>
+                        <!-- Results -->
+                        <div class="flex gap-2">
+                            ${resultRow.map((r, idx) => {
+                                const isLast = idx === resultRow.length - 1;
+                                return `<div class="w-10 h-10 ${isLast ? 'bg-emerald-950 border border-emerald-500/60 text-emerald-400 font-bold' : 'bg-slate-900 border border-slate-800 text-indigo-300'} rounded-lg flex items-center justify-center text-xs font-mono">${r}</div>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-3 pt-2 border-t border-slate-900 text-slate-400 text-[11px] leading-relaxed">
+                    <strong>몫:</strong> <span class="mono text-indigo-300">${buildQuotientString(resultRow.slice(0, -1))}</span><br>
+                    <strong>나머지:</strong> <span class="mono text-emerald-400">${resultRow[resultRow.length-1]}</span>
+                </div>
+            `;
+            gridDisplay.innerHTML = gridHTML;
+        }
+
+        function buildQuotientString(coefs) {
+            if (coefs.length === 0) return "0";
+            const degree = coefs.length - 1;
+            let str = "";
+            for (let i = 0; i < coefs.length; i++) {
+                const power = degree - i;
+                const coef = coefs[i];
+                if (coef === 0) continue;
+
+                let termSign = coef > 0 ? " + " : " - ";
+                if (str === "") {
+                    termSign = coef > 0 ? "" : "-";
+                }
+
+                const absCoef = Math.abs(coef);
+                let coefText = absCoef === 1 && power > 0 ? "" : absCoef;
+
+                let termPower = "";
+                if (power > 1) {
+                    termPower = `x^${power}`;
+                } else if (power === 1) {
+                    termPower = "x";
+                } else {
+                    coefText = absCoef;
+                }
+
+                str += termSign + coefText + termPower;
+            }
+            return str;
+        }
+    </script>
+</body>
+</html>
